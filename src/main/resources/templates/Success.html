@@ -1,0 +1,198 @@
+Name: Yash Nitin Thakare
+Roll No: 71
+Branch: Artificial Intelligence and Data Science
+Section: A<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success | Solar System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --space-bg: #020617;
+            --sun-color: #ffcc00;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            background: var(--space-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            perspective: 1500px;
+        }
+
+        /* ---------- SOLAR SYSTEM ---------- */
+        .solar-system {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotateX(70deg);
+            transform-style: preserve-3d;
+        }
+
+        .sun {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: var(--sun-color);
+            border-radius: 50%;
+            box-shadow: 0 0 60px var(--sun-color);
+            transform: rotateX(-70deg);
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: orbit-rotate linear infinite;
+        }
+
+        .planet {
+            position: absolute;
+            top: 50%;
+            left: -10px;
+            border-radius: 50%;
+            transform: rotateX(-70deg);
+        }
+
+        .orbit.mercury { width: 150px; height: 150px; animation-duration: 5s; }
+        .planet.mercury { background: #94a3b8; width: 12px; height: 12px; }
+
+        .orbit.venus { width: 220px; height: 220px; animation-duration: 8s; }
+        .planet.venus { background: #fb923c; width: 18px; height: 18px; }
+
+        .orbit.mars { width: 320px; height: 320px; animation-duration: 12s; }
+        .planet.mars { background: #ef4444; width: 16px; height: 16px; }
+
+        @keyframes orbit-rotate {
+            from { transform: rotateZ(0deg); }
+            to { transform: rotateZ(360deg); }
+        }
+
+        /* ---------- CARD ---------- */
+        .card {
+            width: 380px;
+            padding: 40px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.1s;
+        }
+
+        .earth-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow:
+                inset -15px -15px 40px rgba(0, 0, 0, 0.9),
+                0 0 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .earth-texture {
+            width: 200%;
+            height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Solarsystemscope_texture_2k_earth_daymap.jpg/2560px-Solarsystemscope_texture_2k_earth_daymap.jpg');
+            background-size: 50% 100%;
+            animation: spin 15s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translateX(-50%); }
+        }
+
+        h2 span {
+            color: #60a5fa;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px 0;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #60a5fa;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SOLAR BACKGROUND -->
+<div class="solar-system">
+    <div class="sun"></div>
+
+    <div class="orbit mercury">
+        <div class="planet mercury"></div>
+    </div>
+
+    <div class="orbit venus">
+        <div class="planet venus"></div>
+    </div>
+
+    <div class="orbit mars">
+        <div class="planet mars"></div>
+    </div>
+</div>
+
+<!-- SUCCESS CARD -->
+<div class="card" id="card">
+    <div class="earth-container">
+        <div class="earth-texture"></div>
+    </div>
+
+    <h2>Welcome, <span th:text="${name}">Cosmonaut</span>!</h2>
+    <p style="opacity:0.7; font-weight:300;">System online. Orbit stabilized.</p>
+
+    <!-- UPDATE PASSWORD -->
+    <form th:action="@{/update-password}" method="get">
+        <button type="submit">Update Password</button>
+    </form>
+
+    <!-- LOGOUT -->
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Terminal Logout</button>
+    </form>
+</div>
+
+<script>
+    const card = document.getElementById('card');
+
+    document.addEventListener('mousemove', (e) => {
+        const x = (window.innerWidth / 2 - e.clientX) / 30;
+        const y = (window.innerHeight / 2 - e.clientY) / 30;
+        card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+</script>
+
+</body>
+</html>
